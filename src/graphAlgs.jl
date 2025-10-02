@@ -164,8 +164,8 @@ function biggestComp(mat::SparseMatrixCSC)
 end
 
 
-"""Computes the lenghts of shortest paths from `start`.
-Returns both a vector of the lenghts, and the parent array
+"""Computes the lengths of shortest paths from `start`.
+Returns both a vector of the lengths, and the parent array
 in the shortest path tree.
 
 This algorithm treats edge weights as reciprocals of distances.
@@ -403,7 +403,7 @@ end # intHeapSet!
 """`(kruskal::SparseMatrixCSC; kind=:max)`
 Uses Kruskal's algorithm to compute a minimum (or maximum) spanning tree.
 Set kind=:min if you want the min spanning tree.
-It returns it a a graph"""
+It returns it as a graph"""
 function kruskal(mat::SparseMatrixCSC{Tv,Ti}; kind=:max) where {Tv,Ti}
   n = size(mat)[1]
   (ai,aj,av) = findnz(triu(mat))

@@ -187,7 +187,12 @@ end
 """
     sddmSolver = KMPSDDMSolver(mat; verbose, tol, maxits, maxtime, pcgIts, params::KMPParams)
 
-Solves linear equations in symmetric, diagonally dominant matrices with non-positive off-diagonals.  Based on the paper "Approaching optimality for solving SDD systems" by Koutis, Miller, and Peng, <i>SIAM Journal on Computing</i>, 2014.
+Solves linear equations in symmetric, diagonally dominant matrices with
+non-positive off-diagonals.
+Based on the paper "Approaching optimality for solving SDD systems"
+by Koutis, Miller, and Peng,
+([*SIAM Journal on Computing*, 2014](https://doi.org/10.1137/110845914);
+[arXiv](https://arxiv.org/abs/1003.2958)).
 """
 function KMPSDDMSolver(mat; verbose=false, 
                       tol::Real=1e-6, maxits::Integer=1000, maxtime=Inf, pcgIts=Int[], params::KMPParams=defaultKMPParams)
@@ -237,7 +242,10 @@ end
 
 Solves linear equations in the Laplacian of graph with adjacency matrix `A`.
 
-Based on the paper "Approaching optimality for solving SDD systems" by Koutis, Miller, and Peng, <i>SIAM Journal on Computing</i>, 2014.
+Based on the paper "Approaching optimality for solving SDD systems"
+by Koutis, Miller, and Peng,
+([*SIAM Journal on Computing*, 2014](https://doi.org/10.1137/110845914);
+[arXiv](https://arxiv.org/abs/1003.2958)).
 """
 function KMPLapSolver(a; verbose=false,
                       tol::Real=1e-6, maxits::Integer=1000, maxtime=Inf, pcgIts=Int[], params::KMPParams=defaultKMPParams)

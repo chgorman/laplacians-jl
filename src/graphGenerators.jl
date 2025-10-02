@@ -214,7 +214,7 @@ end
 """
     graph = grid2(n::Int64, m::Int64; isotropy=1)
 
-An n-by-m grid graph.  iostropy is the weighting on edges in one direction.
+An n-by-m grid graph.  isotropy is the weighting on edges in one direction.
 """
 grid2(n::Integer, m::Integer; isotropy=1.0) = 
     sparse(grid2_ijv(n, m; isotropy=isotropy))
@@ -1041,7 +1041,7 @@ end
 
 Builds the kth chimeric graph on n vertices.
 It does this by resetting the random number generator seed.
-It should captute the state of the generator before that and then
+It should capture the state of the generator before that and then
 return it, but it does not yet.
 """
 function chimera(n::Integer, k::Integer; verbose=false, prefix="", ver=Vcur)
@@ -1163,7 +1163,7 @@ end
 
 Builds the kth wted chimeric graph on n vertices.
 It does this by resetting the random number generator seed.
-It should captute the state of the generator before that and then
+It should capture the state of the generator before that and then
 return it, but it does not yet.
 """
 function wted_chimera(n::Integer, k::Integer; verbose=false, ver=Vcur)

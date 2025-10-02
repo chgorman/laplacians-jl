@@ -307,23 +307,32 @@ These are implemented in the routines
 
 ## The solvers of Koutis, Miller and Peng.
 
-Solvers inspired by the algorithm from "Approaching optimality for solving SDD systems" by Koutis, Miller, and Peng, <i>SIAM Journal on Computing</i>, 2014.
+Solvers inspired by the algorithm from
+"Approaching optimality for solving SDD systems" by Koutis, Miller, and Peng
+([*SIAM Journal on Computing*, 2014](https://doi.org/10.1137/110845914);
+[arXiv](https://arxiv.org/abs/1003.2958)).
 
 * [`KMPLapSolver`](@ref)
 * [`KMPSDDMSolver`](@ref)
 
 ## Sampling Solvers of Kyng and Sachdeva
 
-These are inspired by the paper "Approximate Gaussian Elimination for Laplacians: Fast, Sparse, and Simple" by Rasmus Kyng and Sushant Sachdeva, FOCS 2016.
+These are inspired by the paper
+"Approximate Gaussian Elimination for Laplacians: Fast, Sparse, and Simple"
+by Rasmus Kyng and Sushant Sachdeva
+([FOCS 2016](https://doi.org/10.1109/FOCS.2016.68);
+[arXiv](https://arxiv.org/abs/1605.02353)).
 
 These first two follow that paper reasonably closely.
 
 * [`samplingSDDMSolver`](@ref)
 * [`samplingLapSolver`](@ref)
 
-The following is a modification of the algorithm that eliminates edges one at a time. This solver is by Yuan Gao, Rasmus Kyng, and Daniel A. Spielman.
+The following is a modification of the algorithm that eliminates edges one at a time.
+This solver is by Yuan Gao, Rasmus Kyng, and Daniel A. Spielman.
 
-The algorithm has not yet been analyzed.  It is presently the fastest in this package, and our recommended choice.
+The algorithm has not yet been analyzed.
+It is presently the fastest in this package, and our recommended choice.
 
 * [`approxchol_lap`](@ref)
 
@@ -331,9 +340,11 @@ A second version is roughly a factor 2 slower, but more robust:
 
 * [`approxchol_lap2`](@ref)
 
-A detailed description of [`approxchol_lap`](@ref) and [`approxchol_lap2`](@ref) and experimental evaluation of them can be found in the paper
+A detailed description of [`approxchol_lap`](@ref) and [`approxchol_lap2`](@ref)
+and experimental evaluation of them can be found in the paper
 "Robust and Practical Solution of Laplacian Equations by Approximate Elimination"
-by Yuan Gao, Rasmus Kyng, and Daniel A. Spielman. Paper link: https://arxiv.org/abs/2303.00709.
+by Yuan Gao, Rasmus Kyng, and Daniel A. Spielman
+([arXiv](https://arxiv.org/abs/2303.00709)).
 
 ## Algebraic Multigrid
 

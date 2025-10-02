@@ -436,7 +436,7 @@ end # subsampleEdges
     graph = two_lift(a)
     graph = two_lift(a, k::Integer)
 
-Creats a 2-lift of a.  `flip` is a boolean indicating which edges cross.
+Creates a 2-lift of a.  `flip` is a boolean indicating which edges cross.
 In the third version, k is the number of edges that cross.
 """
 function two_lift(a::SparseMatrixCSC, flip::AbstractArray{Bool,1})
@@ -721,7 +721,7 @@ end # spectral_coords
 """
     d = diagmat(a)
 
-Returns the diagonal weighted degree matrix(as a sparse matrix) of a graph
+Returns the diagonal weighted degree matrix (as a sparse matrix) of a graph
 """
 function diagmat(a::SparseMatrixCSC{Tv, Ti}) where {Tv, Ti}
 

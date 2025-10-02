@@ -13,7 +13,7 @@ Contributors:
 """
     x = cg(mat, b; tol, maxits, maxtime, verbose, pcgIts)
 
-solves a symmetric linear system `mat x = b`.
+solves a symmetric positive-semidefinite linear system `mat x = b`.
 # Arguments
 * `tol` is set to 1e-6 by default,
 * `maxits` defaults to Inf
@@ -26,7 +26,7 @@ function cg end
 """
     x = pcg(mat, b, pre; tol, maxits, maxtime, verbose, pcgIts, stag_test)`
 
-solves a symmetric linear system using preconditioner `pre`.
+solves a symmetric positive-semidefinite linear system using preconditioner `pre`.
 # Arguments
 * `pre` can be a function or a matrix.  If a matrix, a function to solve it is created with cholFact.
 * `tol` is set to 1e-6 by default,
@@ -124,7 +124,7 @@ end
 """
     x = pcgLapSolver(A, B; tol::Real=1e-6, maxits=Inf, maxtime=Inf, verbose=false, pcgIts=Int[])
 
-Create a solver that uses pcg to solve Laplacian systems in `A`
+Create a solver that uses pcg to solve Laplacian systems in `A`.
 Specialized for the case when the preconditioner the Laplacian matrix of `B`.
 It solves the preconditioner by Cholesky Factorization.
 """

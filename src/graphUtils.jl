@@ -24,13 +24,13 @@ function wdeg(mat::SparseMatrixCSC{Tv,Ti}, v::Ti) where {Tv,Ti}
 end
 
 
-" Sets the value of a certain edge in a sparse graph; value can be 0 without the edges dissapearing "
+" Sets the value of a certain edge in a sparse graph; value can be 0 without the edges disappearing "
 function setValue(mat::SparseMatrixCSC{Tv,Ti}, v::Ti, i::Ti, a::Tv) where {Tv,Ti}
   mat.nzval[mat.colptr[v]+i-1] = a
 end # setValue
 
 
-""" For a symmetric matrix, this gives the correspondance between pairs of entries in an ijv.
+""" For a symmetric matrix, this gives the correspondence between pairs of entries in an ijv.
 So, ai[ind] = aj[flip[ind]].  For example, 
 
 ~~~

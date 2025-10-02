@@ -8,7 +8,8 @@ conditions that `x[S[i]] = vals[i]` for `i` in `S`.
 This is the algorithm sometimes known as Label Propagation,
 or Semi-Supervised Learning on Graphs.  The idea comes from the paper
 "Semi-Supervised Learning Using Gaussian Fields and Harmonic Functions"
-by Zhu, Gharamani, and Lafferty from ICML 2003.
+by Zhu, Gharamani, and Lafferty from
+[ICML 2003](https://cdn.aaai.org/ICML/2003/ICML03-118.pdf).
 
 This version might fail for disconnected graphs.
 You can check if a graph is connected with `isConnected(adj_mat)`.

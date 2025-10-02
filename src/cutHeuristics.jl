@@ -1,8 +1,8 @@
 
 """
-	Modify a cluster by adding or removing vertices by picking at each step 
-	the vertex that has the maximum value of (Deg_external - Deg_Internal).
-	Each vertex can be added in/removed only once.
+Modify a cluster by adding or removing vertices by picking at each step 
+the vertex that has the maximum value of (Deg_external - Deg_Internal).
+Each vertex can be added in/removed only once.
 """
 function refineCut(G::SparseMatrixCSC{Tv,Ti}, s::Array{Int64,1}) where {Tv,Ti}
 
@@ -98,8 +98,8 @@ function refineCut(G::SparseMatrixCSC{Tv,Ti}, s::Array{Int64,1}) where {Tv,Ti}
 end
 
 """
-	Modify a cluster by passing through all the vertices exactly once and 
-	adding/removing them based on the value of (Deg_external - Deg_Internal).
+Modify a cluster by passing through all the vertices exactly once and 
+adding/removing them based on the value of (Deg_external - Deg_Internal).
 """
 function dumbRefineCut(G::SparseMatrixCSC{Tv,Ti}, s::Array{Int64,1}) where {Tv,Ti}
 

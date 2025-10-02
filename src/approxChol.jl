@@ -1508,8 +1508,16 @@ end
     solver = approxchol_lap(a); x = solver(b);
     solver = approxchol_lap(a; tol::Real=1e-6, maxits=1000, maxtime=Inf, verbose=false, pcgIts=Int[], params=ApproxCholParams())
 
-A heuristic solver by Yuan Gao, Rasmus Kyng, and Daniel Spielman, see paper https://arxiv.org/abs/2303.00709. The solver is inspired by the solver in https://arxiv.org/abs/1605.02353 by Rasmus Kyng and Sushant Sachdeva. Whereas that paper eliminates vertices one at a time, this eliminates edges one at a time.  It is probably possible to analyze it.
-The `ApproxCholParams` let you choose one of three orderings to perform the elimination.
+A heuristic solver by Yuan Gao, Rasmus Kyng, and Daniel Spielman,
+see [arXiv](https://arxiv.org/abs/2303.00709) paper.
+The solver is inspired by the solver in
+the [arXiv paper](https://arxiv.org/abs/1605.02353)
+by Rasmus Kyng and Sushant Sachdeva.
+Whereas that paper eliminates vertices one at a time,
+this eliminates edges one at a time.
+It is probably possible to analyze it.
+The `ApproxCholParams` let you choose one of three orderings
+to perform the elimination.
 
 * ApproxCholParams(:given) - in the order given.
     This is the fastest for construction the preconditioner, but the slowest solve.
@@ -1517,7 +1525,8 @@ The `ApproxCholParams` let you choose one of three orderings to perform the elim
     This is the slowest build, but the fastest solve.
 * ApproxCholParams(:wdeg) - go by a perturbed order of wted degree.
 
-For more info, see http://danspielman.github.io/Laplacians.jl/dev/usingSolvers/index.html
+For more info, see
+[index](http://danspielman.github.io/Laplacians.jl/dev/usingSolvers/index.html).
 """
 function approxchol_lap(a::SparseMatrixCSC{Tv,Ti};
   tol::Real=1e-6,
@@ -1548,13 +1557,22 @@ end
     solver = approxchol_lap2(a); x = solver(b);
     solver = approxchol_lap2(a; tol::Real=1e-6, maxits=1000, maxtime=Inf, verbose=false, pcgIts=Int[], params=ApproxCholParams())
 
-`approxchol_lap2` is slower than `approxchol_lap` (by roughly a factor 2), but is more robust.
+`approxchol_lap2` is slower than `approxchol_lap` (by roughly a factor 2),
+but is more robust.
 
-A heuristic solver by Yuan Gao, Rasmus Kyng, and Daniel Spielman, see paper https://arxiv.org/abs/2303.00709. The solver is inspired by the solver in https://arxiv.org/abs/1605.02353 by Rasmus Kyng and Sushant Sachdeva. Whereas that paper eliminates vertices one at a time, this eliminates edges one at a time.  It is probably possible to analyze it.
+A heuristic solver by Yuan Gao, Rasmus Kyng, and Daniel Spielman,
+see [arXiv](https://arxiv.org/abs/2303.00709) paper.
+The solver is inspired by the solver in
+the [arXiv paper](https://arxiv.org/abs/1605.02353)
+by Rasmus Kyng and Sushant Sachdeva.
+Whereas that paper eliminates vertices one at a time,
+this eliminates edges one at a time.
+It is probably possible to analyze it.
 
-`approxchol_lap2` only implements the ordering given by ApproxCholParams(:deg) - always eliminate the node of lowest degree.
+`approxchol_lap2` only implements the ordering given by
+ApproxCholParams(:deg) - always eliminate the node of lowest degree.
 
-For more info, see http://danspielman.github.io/Laplacians.jl/dev/usingSolvers/index.html
+For more info, see [index](http://danspielman.github.io/Laplacians.jl/dev/usingSolvers/index.html).
 """
 function approxchol_lap2(a::SparseMatrixCSC{Tv,Ti};
     tol::Real=1e-6,
@@ -1857,7 +1875,8 @@ end
 Solves sddm systems by wrapping approxchol_lap.
 Not yet optimized directly for sddm.
 
-For more info, see http://danspielman.github.io/Laplacians.jl/latest/usingSolvers/index.html
+For more info, see
+[index](http://danspielman.github.io/Laplacians.jl/latest/usingSolvers/index.html).
 """
 approxchol_sddm = sddmWrapLap(approxchol_lap)
 #approxchol_sddm = sddmWrapLapComponents(approxchol_lap1)

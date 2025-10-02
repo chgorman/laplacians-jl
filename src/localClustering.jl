@@ -1,18 +1,31 @@
 """
     localImprove{Tv,Ti}(G::SparseMatrixCSC{Tv,Ti}, A::Array{Int64,1}; epsSigma=-1.0, err=1e-10, maxSize = max(G.n, G.m)
 
-The LocalImprove function, from the Orrechia-Zhu paper. Given a graph and an initial set, finds a set of smaller conductance
+The LocalImprove function, from the Orrechia-Zhu paper
+([SODA 2014](https://doi.org/10.1137/1.9781611973402.94);
+[arXiv](https://arxiv.org/abs/1307.2855)).
+Given a graph and an initial set, finds a set of smaller conductance
 based on the starting set using a localized version of max-flow.
 
-Small discussion: When adding in the neighbors of the initial component, if the resulting  conductance is worse than the initial one, 
-the algorithm will add more and more vertices until hitting a better conductance. However, if we fix a certain  maximum size for our component, 
-it might be the case that this new conductance will always be worse than what we had initially. Thus, if we run the algorithm with a small maxSize, 
+Small discussion: When adding in the neighbors of the initial component,
+if the resulting conductance is worse than the initial one, 
+the algorithm will add more and more vertices
+until hitting a better conductance.
+However, if we fix a certain  maximum size for our component, 
+it might be the case that this new conductance will always be worse
+than what we had initially.
+Thus, if we run the algorithm with a small maxSize, 
 our initial conductance might be the best solution we can raech.
 
 * G is the given graph, A is the initial set 
-* epsSigma is a measure of the quality of the returning set (the smaller the better). It's defaulted to volume(A) / volume(V - A)
-* err is the numerical error considered throughout the algorithm. It's defaulted to 1e-10
-* maxSize is the maximum allowed size for the flow graph at any iteration of the algorithm. It's defaulted to |V|
+* epsSigma is a measure of the quality of the returning set
+  (the smaller the better).
+  It's defaulted to volume(A) / volume(V - A)
+* err is the numerical error considered throughout the algorithm.
+  It's defaulted to 1e-10
+* maxSize is the maximum allowed size for the flow graph
+  at any iteration of the algorithm.
+  It's defaulted to |V|
 """
 function localImprove(G::SparseMatrixCSC{Tv,Ti}, A::Array{Int64,1}; epsSigma=-1.0, err=1e-10, maxSize = max(G.n, G.m)) where {Tv,Ti} 
   #=
@@ -69,7 +82,11 @@ function localImprove(G::SparseMatrixCSC{Tv,Ti}, A::Array{Int64,1}; epsSigma=-1.
 end # localImprove
 
 
-" The LocalFlow function, from the Orecchia-Zhu paper "
+"""
+The LocalFlow function from the Orecchia-Zhu paper
+([SODA 2014](https://doi.org/10.1137/1.9781611973402.94);
+[arXiv](https://arxiv.org/abs/1307.2855)).
+"""
 function localFlow(G::SparseMatrixCSC{Tv,Ti}, A::Array{Int64,1}, alpha::Float64, epsSigma::Float64, maxSize = max(G.n, G.m)) where {Tv,Ti}
 
   # compute the number of vertices
@@ -363,11 +380,17 @@ end # getCutSet
 """
   prn{Tv, Ti}(G::SparseMatrixCSC{Tv,Ti}, s::Array{Int64,1}, phi::Float64, b::Int64)
 
-The PageRank-Nibble cutting algorithm from the Anderson/Chung/Lang paper\n
-s is a set of starting vertices, phi is a constant in (0, 1], and b is an integer in [1, [log m]]
+The PageRank-Nibble cutting algorithm from the
+Anderson, Chung, and Lang paper
+([FOCS 2006](https://doi.org/10.1109/FOCS.2006.44);
+[author copy](https://fanchung.ucsd.edu/wp/localpartition.pdf)).
+s is a set of starting vertices, phi is a constant in (0, 1],
+and b is an integer in [1, [log m]]
 
-phi is a bound on the quality of the conductance of the cut - the smaller the phi, the higher the quality. 
-b is used to handle precision throughout the algorithm - the higher the b, the greater the precision.
+phi is a bound on the quality of the conductance of the cut
+--- the smaller the phi, the higher the quality. 
+b is used to handle precision throughout the algorithm
+--- the higher the b, the greater the precision.
 """
 function prn(G::SparseMatrixCSC{Tv,Ti}, s::Array{Int64,1}, phi::Float64, b::Int64) where {Tv,Ti}
 
@@ -430,8 +453,12 @@ function prn(G::SparseMatrixCSC{Tv,Ti}, s::Array{Int64,1}, phi::Float64, b::Int6
 end # prn_local
 
 """ 
-Computes an approximate page rank vector from a starting set s, an alpha and an epsilon
-The algorithm follows the Anderson,Chung,Lang paper and Dan Spielman's lecture notes
+Computes an approximate page rank vector from a starting set s, an alpha,
+and an epsilon.
+The algorithm follows the Anderson, Chung, Lang paper
+([FOCS 2006](https://doi.org/10.1109/FOCS.2006.44);
+[author copy](https://fanchung.ucsd.edu/wp/localpartition.pdf))
+and Dan Spielman's lecture notes.
 """
 function apr(G::SparseMatrixCSC{Tv,Ti}, s::Array{Int64,1}, alpha::Float64, eps::Float64) where {Tv,Ti}
 

@@ -1,6 +1,10 @@
 # Laplacians.jl
 
-Laplacians is a package containing graph algorithms, with an emphasis on tasks related to spectral and algebraic graph theory. It contains (and will contain more) code for solving systems of linear equations in graph Laplacians, low stretch spanning trees, sparsifiation, clustering, local clustering, and optimization on graphs.
+Laplacians is a package containing graph algorithms,
+with an emphasis on tasks related to spectral and algebraic graph theory.
+It contains (and will contain more) code for solving systems of linear equations
+in graph Laplacians, low stretch spanning trees, sparsification, clustering,
+local clustering, and optimization on graphs.
 
 All graphs are represented by sparse adjacency matrices. This is both for speed, and because our main concerns are algebraic tasks. It does not handle dynamic graphs. It would be very slow to implement dynamic graphs this way.
 
@@ -21,14 +25,49 @@ If you want to solve Laplacian equations, we recommend `approxchol_lap`.
 
 The algorithms provide by Laplacians.jl include:
 
-* `akpw`, a heuristic for computing low stretch spanning trees written by Daniel Spielman, inspired by the algorithm from the paper "A graph-theoretic game and its application to the k-server problem" by Alon, Karp, Peleg, and West, <i>SIAM Journal on Computing</i>, 1995.
-* `approxchol_lap`: a fast heuristic for solving Laplacians equations written by Yuan Gao, Rasmus Kyng, and Daniel Spielman. It is described in the paper "Robust and Practical Solution of Laplacian Equations by Approximate Elimination" (https://arxiv.org/abs/2303.00709). The solver is based on  "Approximate Gaussian Elimination for Laplacians: Fast, Sparse, and Simple" by Rasmus Kyng and Sushant Sachdeva, FOCS 2016.   For SDDM systems, use `approxchol_sddm`.
-* `harmonic_interp`: Harmonic Interpolation on graphs.  Minimizes the Laplacians quadratic form subject to fixing values at certain vertices.
-* `sparsify`, an implementation of sparsification by effective resistance sampling, following Spielman and Srivastava.
-* `KMPLapSolver` and `KMPSDDSolver`: linear equation solvers based on the paper "Approaching optimality for solving SDD systems" by Koutis, Miller, and Peng, <i>SIAM Journal on Computing</i>, 2014.
-* `samplingSDDSolver` and `samplingLapSolver`, based on the paper "Approximate Gaussian Elimination for Laplacians: Fast, Sparse, and Simple" by Rasmus Kyng and Sushant Sachdeva, FOCS 2016.
-* `chimera` and `wted_chimera` graph generators for testing graph algorithms, by Daniel Spielman.
-* Local Graph Clustering Heuristics, implemented by Serban Stan, including `prn` a version of PageRank Nibble based on "Using PageRank to Locally Partition a Graph", <i>Internet Mathematics</i> and `LocalImprove` based on "Flow-Based Algorithms for Local Graph Clustering" by Zeyuan Allen-Zhu and Lorenzo Orecchia, SODA 2014.
+* `akpw`: a heuristic for computing low stretch spanning trees written
+  by Daniel Spielman, inspired by the algorithm from the paper
+  "A graph-theoretic game and its application to the k-server problem"
+  by Alon, Karp, Peleg, and West,
+  [*SIAM Journal on Computing*, 1995](https://doi.org/10.1137/S0097539792224474).
+* `approxchol_lap`: a fast heuristic for solving Laplacians equations
+  written by Yuan Gao, Rasmus Kyng, and Daniel Spielman.
+  It is described in the paper
+  "Robust and Practical Solution of Laplacian Equations by
+  Approximate Elimination"
+  ([arXiv](https://arxiv.org/abs/2303.00709)).
+  The solver is based on
+  "Approximate Gaussian Elimination for Laplacians: Fast, Sparse, and Simple"
+  by Rasmus Kyng and Sushant Sachdeva
+  ([FOCS 2016](https://doi.org/10.1109/FOCS.2016.68);
+  [arXiv](https://arxiv.org/abs/1605.02353)).
+  For SDDM systems, use `approxchol_sddm`.
+* `harmonic_interp`: Harmonic Interpolation on graphs.
+  Minimizes the Laplacians quadratic form subject to fixing values
+  at certain vertices.
+* `sparsify`: an implementation of sparsification by effective resistance
+  sampling, following Spielman and Srivastava
+  ([arXiv](https://arxiv.org/abs/0803.0929)).
+* `KMPLapSolver` and `KMPSDDSolver`: linear equation solvers based on the paper
+  "Approaching optimality for solving SDD systems"
+  by Koutis, Miller, and Peng
+  ([*SIAM Journal on Computing*, 2014](https://doi.org/10.1137/110845914);
+  [arXiv](https://arxiv.org/abs/1003.2958))
+* `samplingSDDSolver` and `samplingLapSolver`: based on the paper
+  "Approximate Gaussian Elimination for Laplacians: Fast, Sparse, and Simple"
+  by Rasmus Kyng and Sushant Sachdeva
+  ([FOCS 2016](https://doi.org/10.1109/FOCS.2016.68);
+  [arXiv](https://arxiv.org/abs/1605.02353)).
+* `chimera` and `wted_chimera`: graph generators for testing graph algorithms
+  by Daniel Spielman.
+* Local Graph Clustering Heuristics, implemented by Serban Stan,
+  including `prn` a version of PageRank Nibble based on
+  "Using PageRank to Locally Partition a Graph",
+  [*Internet Mathematics*](https://doi.org/10.1080/15427951.2007.10129139)
+  and `LocalImprove` based on "Flow-Based Algorithms for Local Graph Clustering"
+  by Zeyuan Allen-Zhu and Lorenzo Orecchia
+  ([SODA 2014](https://doi.org/10.1137/1.9781611973402.94);
+  [arXiv](https://arxiv.org/abs/1307.2855)).
 
 ## Current Development Version
 
